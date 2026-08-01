@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Multiple Failed SSH Login Attempts",
+    "severity": "High",
+    "severity_score": 10,
+    "source_ip": "203.0.113.45",
+    "destination_ip": "10.0.2.15",
+    "hostname": "ubuntu-web-01",
+    "description": "12 failed SSH authentication attempts for user 'root' from a single external IP within 60 seconds, indicating a possible automated login attack against the public-facing web server.",
+    "rule_id": "5710",
+    "source_type": "sample"
+  },
+  {
+    "title": "PowerShell Encoded Command Execution",
+    "severity": "Critical",
+    "severity_score": 13,
+    "source_ip": "10.0.4.32",
+    "destination_ip": "185.220.101.47",
+    "hostname": "FIN-WKS-07",
+    "description": "powershell.exe launched with a base64-encoded command and the -nop -w hidden flags by a non-administrative user. Decoded payload attempts to download a remote script via Invoke-WebRequest.",
+    "rule_id": "92052",
+    "source_type": "sample"
+  },
+  {
+    "title": "New Admin User Created Outside Business Hours",
+    "severity": "High",
+    "severity_score": 11,
+    "source_ip": "10.0.1.8",
+    "destination_ip": "10.0.1.10",
+    "hostname": "DC-01",
+    "description": "A new account 'svc_backup2' was created and immediately added to the Domain Admins group at 03:14 local time, well outside normal business hours and with no associated change ticket.",
+    "rule_id": "60110",
+    "source_type": "sample"
+  },
+  {
+    "title": "Outbound Connection to Known Malicious IP",
+    "severity": "Critical",
+    "severity_score": 14,
+    "source_ip": "10.0.4.32",
+    "destination_ip": "45.155.205.233",
+    "hostname": "FIN-WKS-07",
+    "description": "Established outbound TCP connection on port 443 to 45.155.205.233, an IP flagged on multiple threat intelligence feeds as a known Cobalt Strike command-and-control server.",
+    "rule_id": "100210",
+    "source_type": "sample"
+  },
+  {
+    "title": "Brute Force Attack on RDP",
+    "severity": "Critical",
+    "severity_score": 12,
+    "source_ip": "198.51.100.77",
+    "destination_ip": "10.0.3.20",
+    "hostname": "RDP-GW-02",
+    "description": "Over 340 failed RDP (event ID 4625) logon attempts across 25 usernames from a single external IP in 5 minutes, followed by one successful logon for 'administrator'.",
+    "rule_id": "60204",
+    "source_type": "sample"
+  },
+  {
+    "title": "Suspicious Scheduled Task Created",
+    "severity": "Medium",
+    "severity_score": 6,
+    "source_ip": "10.0.4.51",
+    "destination_ip": "10.0.4.51",
+    "hostname": "HR-WKS-12",
+    "description": "A scheduled task 'WindowsUpdateCheck' was registered to execute a script from C:\\Users\\Public every 10 minutes. The task name mimics a legitimate process but points to a user-writable directory.",
+    "rule_id": "92214",
+    "source_type": "sample"
+  },
+  {
+    "title": "Large Data Exfiltration Attempt",
+    "severity": "Critical",
+    "severity_score": 15,
+    "source_ip": "10.0.5.40",
+    "destination_ip": "91.219.236.18",
+    "hostname": "DB-PROD-03",
+    "description": "Approximately 4.2 GB of data transferred from the production database server to an external host over HTTPS during off-hours, far exceeding this host's normal egress baseline.",
+    "rule_id": "100330",
+    "source_type": "sample"
+  },
+  {
+    "title": "Mimikatz Credential Dumping Detected",
+    "severity": "Critical",
+    "severity_score": 15,
+    "source_ip": "10.0.1.10",
+    "destination_ip": "10.0.1.10",
+    "hostname": "DC-01",
+    "description": "Process accessing lsass.exe memory with characteristic mimikatz command-line arguments (sekurlsa::logonpasswords) detected on a domain controller, indicating active credential theft.",
+    "rule_id": "92038",
+    "source_type": "sample"
+  },
+  {
+    "title": "Failed Logins on Multiple Accounts",
+    "severity": "Medium",
+    "severity_score": 7,
+    "source_ip": "10.0.6.25",
+    "destination_ip": "10.0.1.10",
+    "hostname": "DC-01",
+    "description": "A single internal workstation generated failed authentication events against 18 different user accounts within 3 minutes, a pattern consistent with password spraying.",
+    "rule_id": "60122",
+    "source_type": "sample"
+  },
+  {
+    "title": "Port Scan from Internal Host",
+    "severity": "Medium",
+    "severity_score": 5,
+    "source_ip": "10.0.6.25",
+    "destination_ip": "10.0.0.0",
+    "hostname": "MKT-WKS-19",
+    "description": "Internal host 10.0.6.25 initiated connections to 1,200+ ports across 30 hosts in the server subnet within 2 minutes, indicating internal reconnaissance / network scanning.",
+    "rule_id": "100410",
+    "source_type": "sample"
+  }
+]
